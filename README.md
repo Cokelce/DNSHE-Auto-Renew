@@ -1,6 +1,6 @@
 # DNSHE 域名自动续期助手
 
-本项目是一个基于 GitHub Actions 的自动化脚本，旨在利用 **DNSHE 免费域名 API**  实现子域名的自动续期，并通过 **PushPlus** 推送执行结果，确保您的免费域名永不过期。
+本项目是一个基于 GitHub Actions 的自动化脚本，旨在利用 **DNSHE 免费域名 API**  实现子域名的自动续期，并通过 **Server酱** 推送执行结果，确保您的免费域名永不过期。
 
 ## 🌟 功能特性
 
@@ -8,7 +8,7 @@
 
 - **多域名支持**：自动遍历账户下所有子域名进行批量续期 。
 
-- **即时通知**：通过 PushPlus 推送详细报告，结果逐行显示，清晰直观。
+- **即时通知**：通过 Server酱 推送详细报告，结果逐行显示，清晰直观。
 
 - **安全合规**：采用 GitHub Secrets 管理密钥，不在代码中硬编码敏感信息 。
 
@@ -40,11 +40,10 @@
 
 
 
-### 第二步：获取推送 Token
+### 第二步：获取 Server酱 SendKey
 
-1. 访问 [PushPlus 官网](https://www.pushplus.plus/)。
-2. 登录并获取您的 **Token**。
-3. （可选）若需推送到群组，请创建一个群组并记录 **群组编码 (Topic)**。
+1. 访问 [Server酱 Turbo](https://sct.ftqq.com/)。
+2. 登录后创建并保存您的 **SendKey**。
 
 ### 第三步：配置 GitHub 仓库
 
@@ -56,8 +55,7 @@
 | ------------------ | ------------------ | ----------------- |
 | `DNSHE_API_KEY`    | DNSHE 的 API Key    | `cfsd_xxxxxxxxxx` |
 | `DNSHE_API_SECRET` | DNSHE 的 API Secret | `yyyyyyyyyyyy`    |
-| `PUSHPLUS_TOKEN`   | PushPlus 的用户令牌     | `9a8b...`         |
-| `PUSHPLUS_TOPIC`   | (可选) PushPlus 群组编码 | `123`             |
+| `SERVERCHAN_SENDKEY` | Server酱 Turbo 的 SendKey | `SCTxxxxxxxx` |
 
 ### 第四步：启用自动化
 
