@@ -6,28 +6,24 @@ from datetime import datetime
 # 从环境变量获取配置
 API_KEY = os.environ.get('DNSHE_API_KEY')
 API_SECRET = os.environ.get('DNSHE_API_SECRET')
-PUSHPLUS_TOKEN = os.environ.get('PUSHPLUS_TOKEN')
-PUSHPLUS_TOPIC = os.environ.get('PUSHPLUS_TOPIC')  # 群组编码
+SERVERCHAN_SENDKEY = os.environ.get('SERVERCHAN_SENDKEY')
 
 BASE_URL = "https://api005.dnshe.com/index.php?m=domain_hub"
 
 # 续期阈值：到期时间小于该天数则执行续期
 RENEW_THRESHOLD_DAYS = 180
 
-def send_pushplus(content):
-    if not PUSHPLUS_TOKEN:
-        print("未配置 PushPlus Token，跳过推送")
+def send_serverchan(content):
+    if not SERVERCHAN_SENDKEY:
+        print("未配置 Server酱 SendKey，跳过推送")
         return
-    
-    url = "http://www.pushplus.plus/send"
+
+    url = f"https://sctapi.ftqq.com/{SERVERCHAN_SENDKEY}.send"
     data = {
-        "token": PUSHPLUS_TOKEN,
         "title": "DNSHE 域名自动续期报告",
-        "content": content,
-        "template": "txt",
-        "topic": PUSHPLUS_TOPIC
+        "desp": f"```\n{content}\n```"
     }
-    requests.post(url, json=data)
+    requests.post(url, data=data)
 
 def main():
     headers = {
@@ -42,7 +38,7 @@ def main():
         resp = requests.get(list_url, headers=headers)
         subdomains = resp.json().get('subdomains', [])
     except Exception as e:
-        send_pushplus(f"获取域名列表失败: {str(e)}")
+        send_serverchan(f"获取域名列表失败: {str(e)}")
         return
 
     today = datetime.now()
@@ -111,7 +107,7 @@ def main():
 
     message = "\n".join(message_parts)
     print(message)
-    send_pushplus(message)
+    send_serverchan(message)
 
 if __name__ == "__main__":
     main()
